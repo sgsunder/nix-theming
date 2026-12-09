@@ -7,18 +7,13 @@
   }: let
     cfg = config.my.theming;
   in {
-    options.my.avatar = lib.mkOption {
-      type = lib.types.nullOr lib.types.str;
+    options.my.avatar-file = lib.mkOption {
+      type = lib.types.nullOr lib.types.path;
       default = null;
-      description = "Selected GNOME user profile picture, a key of my.theming.avatars";
+      description = "Absolute path to the GNOME user profile picture";
     };
 
     options.my.theming = {
-      avatars = lib.mkOption {
-        type = lib.types.attrsOf lib.types.path;
-        default = {};
-        description = "Available profile pictures by name";
-      };
       shaderEffectsPackage = lib.mkOption {
         type = lib.types.nullOr lib.types.package;
         default = pkgs.callPackage ../pkgs/gnome-shader-effects {};
@@ -28,20 +23,10 @@
     };
 
     config = lib.mkIf (cfg.enable && config.services.desktopManager.gnome.enable) {
-      assertions = [
-        {
-          assertion = config.my.avatar == null || cfg.avatars ? ${config.my.avatar};
-          message = "my.avatar must be one of: ${toString (lib.attrNames cfg.avatars)}";
-        }
-      ];
-
-      systemd.tmpfiles.settings."10-gnome-avatar" = lib.mkIf (config.my.avatar != null) (let
+      systemd.tmpfiles.settings."10-gnome-avatar" = lib.mkIf (config.my.avatar-file != null) (let
         icon = "/var/lib/AccountsService/icons/${cfg.user}";
       in {
-        ${icon}."L+".argument = "${builtins.path {
-          path = cfg.avatars.${config.my.avatar};
-          name = "avatar-${config.my.avatar}";
-        }}";
+        ${icon}."L+".argument = "${config.my.avatar-file}";
         "/var/lib/AccountsService/users/${cfg.user}"."f+".argument = "[User]\nIcon=${icon}\n";
       });
 

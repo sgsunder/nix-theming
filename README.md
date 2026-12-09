@@ -18,8 +18,7 @@ Applies to whichever of GNOME, Plasma 6 or XFCE you enable. It does not enable o
   };
   home-manager.users.alice = {
     imports = [inputs.theming.homeModules.default];
-    my.theming.wallpapers.mine = ./wallpaper.png;
-    my.wallpaper = "mine";
+    my.wallpaper-file = ./wallpaper.png;
   };
 }
 ```
@@ -32,9 +31,9 @@ No wallpapers or avatars are included, so you must supply a wallpaper.
 |---|---|---|
 | `my.theming.enable` | NixOS, home | Home follows NixOS by default |
 | `my.theming.user` | NixOS | User the theming applies to |
-| `my.theming.avatars`, `my.avatar` | NixOS | Profile pictures by name, and the selected one |
+| `my.avatar-file` | NixOS | Optional. Absolute path to the GNOME profile picture |
 | `my.theming.shaderEffectsPackage` | NixOS | Set to `null` to omit |
-| `my.theming.wallpapers`, `my.wallpaper` | home | Wallpapers by name, and the selected one |
+| `my.wallpaper-file` | home | Required. Absolute path to the wallpaper |
 | `my.theming.plasmaGreeting` | home | Plasma launcher greeting |
 | `my.theming.ptyxisProfile` | home | Ptyxis profile UUID to style |
 | `my.fastfetch.colorGradient{Start,End}` | home | Fastfetch colors |

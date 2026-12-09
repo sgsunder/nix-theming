@@ -8,7 +8,7 @@
     config = lib.mkIf (config.my.theming.enable && (osConfig.services.xserver.desktopManager.xfce.enable or false)) {
       xfconf.enable = true;
       xfconf.settings = {
-        xfce4-desktop."backdrop/screen0/monitorrdp0/workspace0/last-image" = config.my.wallpaper-file;
+        xfce4-desktop."backdrop/screen0/monitorrdp0/workspace0/last-image" = "${config.my.wallpaper-file}";
         xfce4-desktop."desktop-icons/style" = 0;
         xfce4-panel = {
           "panels/dark-mode" = true;
