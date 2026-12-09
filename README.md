@@ -32,7 +32,6 @@ No wallpapers or avatars are included, so you must supply a wallpaper.
 | `my.theming.enable` | NixOS, home | Home follows NixOS by default |
 | `my.theming.user` | NixOS | User the theming applies to |
 | `my.avatar-file` | NixOS | Optional. Absolute path to the GNOME profile picture |
-| `my.theming.shaderEffectsPackage` | NixOS | Set to `null` to omit |
 | `my.wallpaper-file` | home | Required. Absolute path to the wallpaper |
 | `my.theming.plasmaGreeting` | home | Plasma launcher greeting |
 | `my.theming.ptyxisProfile` | home | Ptyxis profile UUID to style |

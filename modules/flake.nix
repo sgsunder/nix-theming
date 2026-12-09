@@ -11,6 +11,24 @@
   flake = {
     nixosModules.default = self.modules.nixos.theming;
     homeModules.default = self.modules.homeManager.nixos-theming;
+    # Backport https://github.com/NixOS/nixpkgs/pull/588459
+    modules.nixos.theming = {
+      nixpkgs.overlays = [
+        (final: prev: let
+          arcmenu = prev.gnomeExtensions.arcmenu.overrideAttrs (oldAttrs: rec {
+            version = "70.0";
+            src = final.fetchFromGitLab {
+              owner = "arcmenu";
+              repo = "ArcMenu";
+              rev = "v${version}";
+              hash = "sha256-ir+N1SaR8g+b4CUW0VcTE3PLd7aUGz2coCDqgtZVT/A=";
+            };
+          });
+        in {
+          gnomeExtensions = prev.gnomeExtensions // {inherit arcmenu;};
+        })
+      ];
+    };
     overlays.default = final: prev: {
       gnome-shader-effects = final.callPackage ../pkgs/gnome-shader-effects {};
     };

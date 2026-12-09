@@ -13,15 +13,6 @@
       description = "Absolute path to the GNOME user profile picture";
     };
 
-    options.my.theming = {
-      shaderEffectsPackage = lib.mkOption {
-        type = lib.types.nullOr lib.types.package;
-        default = pkgs.callPackage ../pkgs/gnome-shader-effects {};
-        defaultText = lib.literalExpression "pkgs.callPackage ./pkgs/gnome-shader-effects {}";
-        description = "GNOME shader effects extension, null to omit";
-      };
-    };
-
     config = lib.mkIf (cfg.enable && config.services.desktopManager.gnome.enable) {
       systemd.tmpfiles.settings."10-gnome-avatar" = lib.mkIf (config.my.avatar-file != null) (let
         icon = "/var/lib/AccountsService/icons/${cfg.user}";
@@ -47,7 +38,7 @@
           undecorate
           vitals
         ]
-        ++ lib.optional (cfg.shaderEffectsPackage != null) cfg.shaderEffectsPackage;
+        ++ [(pkgs.callPackage ../pkgs/gnome-shader-effects {})];
     };
   };
 
